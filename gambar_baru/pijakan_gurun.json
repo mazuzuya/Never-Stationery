@@ -1,0 +1,85 @@
+{
+  "frames": [
+    {
+      "name": "sand_left",
+      "content": {
+        "x": 49,
+        "y": 80,
+        "w": 443,
+        "h": 192
+      }
+    },
+    {
+      "name": "sand_middle",
+      "content": {
+        "x": 530,
+        "y": 105,
+        "w": 476,
+        "h": 167
+      }
+    },
+    {
+      "name": "sand_right",
+      "content": {
+        "x": 1044,
+        "y": 83,
+        "w": 444,
+        "h": 189
+      }
+    },
+    {
+      "name": "fragile_intact",
+      "content": {
+        "x": 46,
+        "y": 391,
+        "w": 454,
+        "h": 148
+      }
+    },
+    {
+      "name": "fragile_cracked",
+      "content": {
+        "x": 534,
+        "y": 387,
+        "w": 471,
+        "h": 152
+      }
+    },
+    {
+      "name": "fragile_broken",
+      "content": {
+        "x": 1035,
+        "y": 379,
+        "w": 455,
+        "h": 205
+      }
+    },
+    {
+      "name": "vent",
+      "content": {
+        "x": 66,
+        "y": 687,
+        "w": 436,
+        "h": 297
+      }
+    },
+    {
+      "name": "windsock",
+      "content": {
+        "x": 588,
+        "y": 662,
+        "w": 410,
+        "h": 325
+      }
+    },
+    {
+      "name": "spring",
+      "content": {
+        "x": 1121,
+        "y": 660,
+        "w": 297,
+        "h": 321
+      }
+    }
+  ]
+}
