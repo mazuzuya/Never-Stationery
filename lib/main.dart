@@ -50,6 +50,7 @@ class _GamePageState extends State<GamePage> with SingleTickerProviderStateMixin
   @override
   void initState() {
     super.initState();
+    TapButton.onClick = () => game.sfx('click');
     HardwareKeyboard.instance.addHandler(_onKey);
     _lifecycle = AppLifecycleListener(
       onHide: () {

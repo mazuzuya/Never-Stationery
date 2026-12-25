@@ -236,6 +236,7 @@ class _TowersPageState extends State<TowersPage> with TickerProviderStateMixin {
       _view.fx.add(TowerFx('', 0, run.x, run.y, run.time, text: '+${run.gems - gems}'));
     }
     if (run.grounded && !grounded && fall < -3) {
+      game.sfx('land', char: order[run.hero]);
       _view.landedAt = run.time;
       _fx('fx_c', 1, run.x, run.y + 0.05, size: 0.9);
     }
@@ -393,7 +394,6 @@ class _TowersPageState extends State<TowersPage> with TickerProviderStateMixin {
 
   void _setting(String key) {
     setState(() => data[key] = data[key] != true);
-    game.sfx('click');
     _save();
   }
 
@@ -821,7 +821,6 @@ class _TowersPageState extends State<TowersPage> with TickerProviderStateMixin {
       save.stickers.add(key);
     }
     setState(() => save.equip[hero] = save.equip[hero] == key ? null : key);
-    game.sfx('click');
     _save();
   }
 

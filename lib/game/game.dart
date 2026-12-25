@@ -122,7 +122,10 @@ class Game implements Services {
   @override
   void stopLoop(String name) => audio.stopLoop(name);
   @override
-  void music(int index) => audio.music(index);
+  void music(int index) {
+    audio.music(index);
+    if (index == 4) audio.sfx('rumble'); // a boss wakes
+  }
 
   @override
   void haptic(List<int> pattern) {
@@ -214,7 +217,6 @@ class Game implements Services {
     final who = state.active;
     if (sv.stickers.contains(name)) {
       sv.equip[who] = sv.equip[who] == name ? null : name;
-      audio.sfx('click');
     } else if (sv.gems >= price) {
       sv.gems -= price;
       sv.stickers.add(name);

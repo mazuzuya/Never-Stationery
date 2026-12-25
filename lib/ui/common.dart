@@ -222,6 +222,9 @@ class ToyBox extends StatelessWidget {
 /// A menu button: acts when the finger lifts.
 class TapButton extends StatefulWidget {
   const TapButton({super.key, required this.onTap, required this.builder, this.label});
+
+  /// Sound for every menu button; the app sets it.
+  static VoidCallback? onClick;
   final VoidCallback? onTap;
   final Widget Function(bool down) builder;
   final String? label;
@@ -242,7 +245,12 @@ class _TapButtonState extends State<TapButton> {
     label: widget.label,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: widget.onTap,
+      onTap: widget.onTap == null
+          ? null
+          : () {
+              TapButton.onClick?.call();
+              widget.onTap!();
+            },
       onTapDown: (_) => _set(true),
       onTapUp: (_) => _set(false),
       onTapCancel: () => _set(false),

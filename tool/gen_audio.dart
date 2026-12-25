@@ -1,4 +1,5 @@
-// Synthesizes every sound in assets/audio. The recipes (pitches, envelopes,
+// Synthesizes the old WAV sounds into old_audio_wav/ (the game now plays the
+// MP3 files in assets/audio). The recipes (pitches, envelopes,
 // filters, note patterns) are the original game's Web Audio ones.
 // Run from the project root: dart run tool/gen_audio.dart
 import 'dart:io';
@@ -183,7 +184,7 @@ Buf music(int index) {
 }
 
 void main() {
-  Directory('assets/audio').createSync(recursive: true);
+  Directory('old_audio_wav').createSync(recursive: true);
   final out = <String, Buf>{};
   void make(String name, double seconds, void Function(Buf) draw) {
     final b = Buf(seconds + 0.02);
@@ -301,7 +302,7 @@ void main() {
   var peak = 0.0;
   for (final e in out.entries) {
     peak = math.max(peak, e.value.d.fold(0.0, (m, v) => math.max(m, v.abs())));
-    File('assets/audio/${e.key}.wav').writeAsBytesSync(wav(e.value));
+    File('old_audio_wav/${e.key}.wav').writeAsBytesSync(wav(e.value));
   }
   stdout.writeln('${out.length} files, loudest peak ${peak.toStringAsFixed(2)}');
 }
