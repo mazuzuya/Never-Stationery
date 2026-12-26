@@ -1,4 +1,4 @@
-package com.example.mejaraya
+package com.never.stationery
 
 import io.flutter.embedding.android.FlutterActivity
 
